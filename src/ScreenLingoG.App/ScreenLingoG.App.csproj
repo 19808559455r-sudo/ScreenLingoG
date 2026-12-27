@@ -1,0 +1,156 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\ScreenLingoG.Core\ScreenLingoG.Core.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>ScreenLingoG</AssemblyName>
+    <RootNamespace>ScreenLingoG.App</RootNamespace>
+    <PlatformTarget>x64</PlatformTarget>
+    <Platforms>AnyCPU;x64</Platforms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\screenlingog.ico</ApplicationIcon>
+    <Version>0.5.4</Version>
+    <AssemblyVersion>0.5.4.0</AssemblyVersion>
+    <FileVersion>0.5.4.0</FileVersion>
+    <!-- The normal release bundles the two Hy-MT3 models. -p:IncludeBundledModels=false
+         publishes the no-model variant for users who import their own GGUF. -->
+    <IncludeBundledModels Condition="'$(IncludeBundledModels)' == ''">true</IncludeBundledModels>
+    <Product>ScreenLingoG</Product>
+    <Description>完全本地运行的 Windows 屏幕翻译软件</Description>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The Windows Desktop implicit-usings set omits System.IO; add it explicitly. Removing
+         System.Drawing/System.Windows.Forms globally avoids WPF name collisions (FontFamily,
+         Color, Application); files that need GDI or WinForms import them locally. -->
+    <Using Include="System.IO" />
+    <Using Include="System.Text" />
+    <Using Remove="System.Drawing" />
+    <Using Remove="System.Windows.Forms" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="LLamaSharp" Version="1.1.2" />
+    <PackageReference Include="LLamaSharp.Backend.Cpu" Version="1.1.2" />
+    <PackageReference Include="LLamaSharp.Backend.Cuda12" Version="1.1.2" />
+    <PackageReference Include="Sdcb.SimdPaddleOCR" Version="3.0.0" />
+    <PackageReference Include="Sdcb.SimdPaddleOCR.Models.ChineseV6Medium" Version="1.0.0" />
+    <PackageReference Include="Sdcb.SimdPaddleOCR.Models.ChineseV6Small" Version="1.0.0" />
+    <PackageReference Include="Sdcb.SimdPaddleOCR.Models.EastSlavicV5" Version="1.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- CUDA 12 runtime redistributables required by LLamaSharp's ggml-cuda.dll. They live next to
+         the CUDA native libraries so the LLamaSharp loader (and Windows) resolves them without a
+         system CUDA Toolkit. version.json + an (empty) bin directory let LLamaSharp detect CUDA
+         from CUDA_PATH. -->
+    <Content Include="Runtime\cuda12\*.dll">
+      <Link>runtimes\win-x64\native\cuda12\%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="Runtime\cuda12\version.json">
+      <Link>cuda-runtime\v12.4\version.json</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="Runtime\cuda12\bin-readme.txt">
+      <Link>cuda-runtime\v12.4\bin\README.txt</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="Runtime\cuda12\licenses\*">
+      <Link>licenses\%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="Assets\screenlingog.ico">
+      <Link>Assets\screenlingog.ico</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="..\..\licenses\**\*">
+      <Link>licenses\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="..\..\THIRD-PARTY-NOTICES.md">
+      <Link>THIRD-PARTY-NOTICES.md</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="..\..\LICENSE">
+      <Link>LICENSE</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="..\..\NOTICE" Condition="'$(IncludeBundledModels)' != 'false'">
+      <Link>NOTICE</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="..\..\NOTICE-NoModels" Condition="'$(IncludeBundledModels)' == 'false'">
+      <Link>NOTICE</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="..\..\docs\README.txt" Condition="'$(IncludeBundledModels)' != 'false'">
+      <Link>README.txt</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="..\..\docs\README-NoModels.txt" Condition="'$(IncludeBundledModels)' == 'false'">
+      <Link>README.txt</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="..\..\assets\redist\vc_redist.x64.exe">
+      <Link>redist\vc_redist.x64.exe</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+  <Target Name="CopyBundledModel" AfterTargets="Publish" Condition="'$(IncludeBundledModels)' != 'false'">
+    <!-- The release ships without asking the user to import a model. Keep the downloaded GGUF
+         outside the source tree's build inputs and copy it only into publish output. -->
+    <PropertyGroup>
+      <BundledModelPath>$(MSBuildProjectDirectory)\..\..\assets\models\Hy-MT3-7B-Q4_K_M.gguf</BundledModelPath>
+      <BundledModelLicensePath>$(BundledModelPath).license</BundledModelLicensePath>
+      <OptionalBundledModelPath>$(MSBuildProjectDirectory)\..\..\assets\models\Hy-MT3-1.8B-Q8_0.gguf</OptionalBundledModelPath>
+      <OptionalBundledModelLicensePath>$(OptionalBundledModelPath).license</OptionalBundledModelLicensePath>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(BundledModelPath)')"
+           Text="Bundled model missing: $(BundledModelPath). Run scripts\fetch-assets.ps1 first." />
+    <Error Condition="!Exists('$(BundledModelLicensePath)')"
+           Text="Bundled model license sidecar missing: $(BundledModelLicensePath)." />
+    <Error Condition="!Exists('$(OptionalBundledModelPath)')"
+           Text="Optional bundled model missing: $(OptionalBundledModelPath). Run scripts\fetch-assets.ps1 first." />
+    <Error Condition="!Exists('$(OptionalBundledModelLicensePath)')"
+           Text="Optional bundled model license sidecar missing: $(OptionalBundledModelLicensePath)." />
+    <MakeDir Directories="$(PublishDir)Models\Builtin" />
+    <Copy SourceFiles="$(BundledModelPath);$(BundledModelLicensePath);$(OptionalBundledModelPath);$(OptionalBundledModelLicensePath)"
+          DestinationFolder="$(PublishDir)Models\Builtin"
+          SkipUnchangedFiles="true" />
+  </Target>
+
+  <Target Name="RemoveNonWindowsNativeAssets" AfterTargets="Publish">
+    <!-- LLamaSharp packages ship Linux CUDA natives too. ScreenLingoG is Windows-only, so remove
+         them from the portable release to avoid shipping unusable files. -->
+    <ItemGroup>
+      <NonWindowsNativeAssets Include="$(PublishDir)runtimes\linux-*\**\*;$(PublishDir)runtimes\osx*\**\*" />
+    </ItemGroup>
+    <Delete Files="@(NonWindowsNativeAssets)" ContinueOnError="true" />
+    <RemoveDir Directories="$(PublishDir)runtimes\linux-x64;$(PublishDir)runtimes\osx-x64" ContinueOnError="true" />
+  </Target>
+
+</Project>

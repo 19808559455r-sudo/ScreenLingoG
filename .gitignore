@@ -1,0 +1,32 @@
+# 本地开发工具链、NuGet 缓存和测试模型（体积较大，不进入版本控制）
+/.tools/
+/artifacts/
+
+# 由 scripts/fetch-assets.ps1 下载的大体积二进制文件（模型、VC++、CUDA 归档与 DLL）
+/assets/models/*.gguf
+/assets/redist/*.exe
+/assets/cuda/
+/src/ScreenLingoG.App/Runtime/cuda12/*.dll
+
+# 开发期参考截图与交接资料（不进入公开仓库）
+/工作交接/
+/原始截图/
+/PCL2-界面参考*.png
+
+# 旧版本的内部安全审计（历史材料保留在本地交接目录，不进入公开仓库）
+/docs/0.5.0-security-audit.md
+/docs/0.5.1-security-audit.md
+/docs/0.5.2-security-audit.md
+/docs/0.5.3-security-audit.md
+
+# 构建输出
+**/bin/
+**/obj/
+*.user
+*.suo
+
+# 测试与诊断产物
+*.log
+*.tmp
+.vs/
+.vscode/

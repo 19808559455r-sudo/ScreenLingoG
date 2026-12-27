@@ -1,0 +1,11 @@
+ScreenLingoG
+Copyright 2026 ScreenLingoG contributors
+
+This product is licensed under the Apache License, Version 2.0. A copy of the
+license is provided in the LICENSE file.
+
+This product includes third-party software, including LLamaSharp, llama.cpp,
+Sdcb.SimdPaddleOCR, the .NET runtime, and NVIDIA CUDA redistributable runtime
+components. It also redistributes Microsoft's Visual C++ Redistributable and the
+Hy-MT3-7B and Hy-MT3-1.8B GGUF language models. These components remain under their respective
+licenses; see THIRD-PARTY-NOTICES.md and the licenses directory for details.

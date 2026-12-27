@@ -1,0 +1,11 @@
+Hy-MT3-7B (Hy-MT3-7B-Q4_K_M.gguf)
+
+Developed by Tencent Hunyuan.
+Licensed under the Apache License, Version 2.0. See Apache-2.0.txt.
+
+Source:
+https://huggingface.co/tencent/Hy-MT3-7B-GGUF
+https://www.modelscope.cn/models/Tencent-Hunyuan/Hy-MT3-7B-GGUF
+
+The bundled file is the official single-file Q4_K_M GGUF quantization.
+SHA-256: e08a5098918c6615e1a84fbe714637237bfdc832e17761bdde4bb65878eb17c9

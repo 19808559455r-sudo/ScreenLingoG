@@ -1,0 +1,9 @@
+Microsoft Visual C++ 2015-2022 Redistributable (x64) 14.44.35211
+
+Copyright (c) Microsoft Corporation.
+This unmodified Microsoft redistributable is included as redist\vc_redist.x64.exe
+for systems that do not already have the Visual C++ runtime required by the native
+llama.cpp and OCR libraries.
+
+Microsoft license terms:
+https://visualstudio.microsoft.com/license-terms/

@@ -1,0 +1,11 @@
+﻿Hy-MT3-1.8B (Hy-MT3-1.8B-Q8_0.gguf)
+
+Developed by Tencent Hunyuan.
+Licensed under the Apache License, Version 2.0. See Apache-2.0.txt.
+
+Source:
+https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF
+https://www.modelscope.cn/models/Tencent-Hunyuan/Hy-MT3-1.8B-GGUF
+
+The bundled file is the official single-file Q8_0 GGUF quantization.
+SHA-256: 03e246991a57d31fe01ac203331e032eabd327ffd0098e570411b811f6119af8

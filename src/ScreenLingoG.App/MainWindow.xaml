@@ -1,0 +1,71 @@
+<Window x:Class="ScreenLingoG.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="ScreenLingoG"
+        Width="1060" Height="680"
+        MinWidth="980" MinHeight="580"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        Background="#FDFDFF"
+        FontFamily="Microsoft YaHei UI, Segoe UI"
+        FontSize="13.5"
+        Foreground="#333E48">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="0"
+                            ResizeBorderThickness="6"
+                            CornerRadius="0"
+                            GlassFrameThickness="0"
+                            UseAeroCaptionButtons="False" />
+    </shell:WindowChrome.WindowChrome>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Top bar: SLG + big modules + minimize/close only. No status, model or remote text. -->
+        <Border x:Name="TopBar" Grid.Row="0" Background="{StaticResource PclTopBarBrush}"
+                MouseLeftButtonDown="TopBar_MouseLeftButtonDown">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="SLG" Foreground="White" FontSize="27" FontWeight="Bold"
+                           VerticalAlignment="Center" Margin="22,0,0,3" />
+                <StackPanel x:Name="TopModulesPanel" Grid.Column="1" Orientation="Horizontal"
+                            VerticalAlignment="Center" Margin="76,0,0,0" />
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0">
+                    <Button x:Name="MinimizeButton" Style="{StaticResource PclTitleBarButton}" Content="—"
+                            Click="MinimizeButton_Click" ToolTip="最小化" />
+                    <Button x:Name="CloseButton" Style="{StaticResource PclTitleBarButton}" Content="✕"
+                            Click="CloseButton_Click" ToolTip="关闭" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="190" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Left white navigation bar. -->
+            <Border Grid.Column="0" Background="#FDFDFF" BorderBrush="#E7EEF7" BorderThickness="0,0,1,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel x:Name="SidePanel" Margin="0,12,0,12" />
+                </ScrollViewer>
+            </Border>
+
+            <!-- Right light-blue content area; card backgrounds are white. -->
+            <ScrollViewer x:Name="PageScrollViewer" Grid.Column="1" Background="{StaticResource PclContentBrush}"
+                          VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                          Padding="18,16,18,18">
+                <ContentControl x:Name="PageContent" Focusable="False" />
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>

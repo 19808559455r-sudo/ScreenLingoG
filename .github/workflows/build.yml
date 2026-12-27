@@ -1,0 +1,29 @@
+name: Build and test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      # The build needs the Microsoft VC++ redistributable and the NVIDIA CUDA runtime DLLs.
+      # -NoModels skips the two unused-for-CI multi-GB Hy-MT3 GGUF downloads.
+      - name: Fetch build assets (VC++ and CUDA, no translation models)
+        shell: powershell
+        run: ./scripts/fetch-assets.ps1 -NoModels
+
+      - name: Build and run Core tests
+        shell: powershell
+        run: ./scripts/build.ps1 -Test
